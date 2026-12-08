@@ -4,15 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sam Quach | Business Continuity Manager</title>
-  <meta name="description" content="Sam Quach, Certified Business Continuity Professional. Risk assessments, compliance audits, crisis and emergency response. Relocating to Germany from July 2027.">
+  <meta name="description" content="Sam Quach, Certified Business Continuity Professional. Risk assessments, compliance audits, crisis and emergency response. Relocating to Germany after May 2027.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230e0e0e'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' fill='%23ff3b30' text-anchor='middle'%3ESQ%3C/text%3E%3C/svg%3E">
   <script>
-    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
+    // Follows the device's light/dark setting; a toggle only lasts for this visit
+    try { var t = sessionStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
   <!-- Bump ?v= on every update so browsers fetch the new files instead of a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=2026-11-18j">
+  <link rel="stylesheet" href="styles.css?v=2026-12-07l">
   <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
-  <script type="module" src="js/story.js?v=2026-11-18j"></script>
+  <script type="module" src="js/story.js?v=2026-12-07l"></script>
 </head>
 <body>
 
@@ -24,6 +25,10 @@
         <li><a href="#credentials">Credentials</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
+      <div class="nav-cta">
+        <a class="nav-btn nav-btn-email" href="mailto:Sam.t.q@protonmail.com?subject=Business%20Continuity%20opportunity">Email me</a>
+        <a class="nav-btn nav-btn-linkedin" href="https://www.linkedin.com/in/samtquach" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
       <button class="theme-toggle" type="button" aria-label="Switch light or dark theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
@@ -33,14 +38,33 @@
 
   <main id="top">
 
-    <section class="hero">
+    <!-- Opener: the fire team photo; scrolling zooms in on Sam and closes to the headshot circle below -->
+    <section class="opener" aria-label="Introduction">
+      <div class="opener-stage">
+        <div class="opener-photo">
+          <img src="photos/fire-team.jpg" width="1600" height="1200" alt="Sam with the U.S. Navy firefighting team he trained">
+        </div>
+        <div class="opener-shade" aria-hidden="true"></div>
+        <div class="opener-text opener-one">
+          <p class="opener-kicker">Business continuity · Emergency response</p>
+          <p class="opener-line">I trained the people who run toward the fire.</p>
+        </div>
+        <div class="opener-text opener-two">
+          <p class="opener-line">Now I keep organizations running when things go wrong.</p>
+        </div>
+        <a class="opener-cue" href="#intro">Scroll<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></a>
+      </div>
+    </section>
+
+    <section class="hero" id="intro">
       <div class="container">
+        <img class="hero-photo" src="photos/headshot.jpg" width="520" height="520" alt="Sam Quach">
         <p class="kicker">Business Continuity Manager</p>
         <h1>Sam Quach</h1>
         <p class="lead">
-          Certified Business Continuity Professional with 5 years in the United States Navy, performing
-          second-line risk assessments, compliance self-audits, and readiness inspections, and leading
-          emergency response and crisis management in 24/7 operations.
+          <strong>The setting changes, the work doesn’t.</strong> For 5 years I assessed risk, ran regulatory compliance
+          self-audits, designed crisis exercises, and briefed senior leaders on what could go wrong and how we’d respond:
+          the same work DORA and ISO 22301 ask for. As a Certified Business Continuity Professional, I’m bringing it to Germany.
         </p>
         <p class="frameworks-strip"><span>Familiar with</span> <b>DORA</b> <b>ISO 22301</b> <b>NIS2</b></p>
         <div class="actions">
@@ -52,9 +76,22 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg>
         </a>
         <dl class="facts">
-          <div><dt>Availability</dt><dd>From July 2027</dd></div>
+          <div><dt>Availability</dt><dd>After May 2027</dd></div>
           <div><dt>Relocating to</dt><dd>Germany (preferred: Hamburg, Frankfurt, Munich)</dd></div>
+          <div><dt>German</dt><dd>A1, currently studying</dd></div>
         </dl>
+      </div>
+    </section>
+
+    <section id="germany" class="section section-alt">
+      <div class="container">
+        <h2>Why Germany</h2>
+        <p class="prose">
+          After leaving the U.S. Navy in 2024, I sold my car, put everything I owned into storage, and
+          backpacked through 28 countries in 8 months. Along the way I made close German friends,
+          and Germany became the place I kept coming back to. I’ve returned 5 times in the past
+          2 years. I’m studying German and plan to relocate after May 2027.
+        </p>
       </div>
     </section>
 
@@ -114,18 +151,6 @@
       </div>
     </section>
 
-    <section id="germany" class="section section-alt">
-      <div class="container">
-        <h2>Why Germany</h2>
-        <p class="prose">
-          After leaving the U.S. Navy in 2024, I sold my car, put everything I owned into storage, and
-          backpacked through 28 countries in eight months. Along the way I made close German friends,
-          and Germany became the place I kept coming back to. I’ve returned five times in the past
-          two years. I’m studying German and plan to relocate in July 2027.
-        </p>
-      </div>
-    </section>
-
     <section id="experience" class="section">
       <div class="container">
         <h2>Experience</h2>
@@ -134,6 +159,42 @@
         <div class="tl" id="timeline">
           <div class="tl-spine" aria-hidden="true"><div class="tl-fill"></div></div>
           <ol class="tl-list">
+            <li class="tl-item tl-note tl-dim">
+              <div class="tl-left">
+                <p class="tl-when">Jun 2015 – Jul 2015</p>
+                <h4>MD Anderson Cancer Center</h4>
+              </div>
+              <span class="tl-node" aria-hidden="true"></span>
+              <div class="tl-right">
+                <p class="tl-roles">Cancer Treatment School Intern, 1 of 8 selected from 200 applicants. Houston, USA</p>
+              </div>
+            </li>
+
+            <li class="tl-item">
+              <div class="tl-left">
+                <p class="tl-when">Aug 2015 – May 2019</p>
+                <h4>BSA, Biology, University of Texas at Austin</h4>
+                <p class="tl-where">Austin, USA</p>
+              </div>
+              <span class="tl-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
+              <div class="tl-right">
+                <div class="tl-stats">
+                  <div><b>Cum Laude</b><span>Presidential Honors</span></div>
+                </div>
+                <p class="tl-roles">Business of Healthcare Certificate (healthcare management, operations, insurance)</p>
+              </div>
+              <div class="tl-during tl-dim">
+                <p class="tl-during-head">Working while completing the degree</p>
+                <div class="tl-during-grid">
+                  <article class="tl-job">
+                    <p class="tl-when">Jun 2016 – Dec 2016 · Student job</p>
+                    <h5>Event Parking Coordinator, UT Austin</h5>
+                    <p class="tl-roles">Event traffic control, barrier placement, and daily cash accounting</p>
+                  </article>
+                </div>
+              </div>
+            </li>
+
             <li class="tl-item">
               <div class="tl-left">
                 <p class="tl-when">May 2019 – May 2024</p>
@@ -147,8 +208,12 @@
                   <div><b>5,000</b><span>personnel in a €4.2B facility</span></div>
                   <div><b>95%</b><span>score on the largest preparedness certification in the organization’s history</span></div>
                   <div><b>#1</b><span>of 22 units for exercises designed</span></div>
+                  <div><b>Jan 2024</b><span>CompTIA Security+ (cybersecurity)</span></div>
                 </div>
                 <p class="tl-roles">Emergency Response &amp; Business Continuity Manager · Operations &amp; Training Manager · Security &amp; Privacy Compliance Manager</p>
+                <div class="tl-photos">
+                  <figure><img src="photos/navy-portrait.jpg" width="640" height="896" loading="lazy" alt="Sam Quach in U.S. Navy uniform"><figcaption>United States Navy</figcaption></figure>
+                </div>
               </div>
             </li>
 
@@ -162,7 +227,7 @@
               <div class="tl-right">
                 <div class="tl-stats">
                   <div><b>June 2025</b><span>Certified Business Continuity Professional, Disaster Recovery Institute International</span></div>
-                  <div><b>28</b><span>countries in 8 months, solo</span></div>
+                  <div><b>28</b><span>countries in 8 months</span></div>
                 </div>
                 <ol class="country-list" aria-label="The 28 countries">
                   <li style="--i:0">Mexico</li><li style="--i:1">Philippines</li><li style="--i:2">Vietnam</li>
@@ -184,47 +249,48 @@
                 <p class="tl-when">Sep 2025 – May 2027</p>
                 <h4>MBA, Northeastern University</h4>
                 <p class="tl-where">Boston, USA</p>
+                <figure class="tl-left-photo"><img src="photos/northeastern.jpg" width="1200" height="690" loading="lazy" alt="Sam in a suit in front of Northeastern University"><figcaption>Northeastern University, Boston</figcaption></figure>
+                <div class="tl-stats tl-left-stat"><div><b>3rd</b><span>place, RTX (Raytheon) National Business Case Competition</span></div></div>
+                <figure class="tl-left-photo"><img src="photos/rtx-case-competition.jpg" width="960" height="541" loading="lazy" alt="Team H, 3rd place winners of the Raytheon National Business Case Competition: Ani, Aiden, Sam, David and Mackenzie"><figcaption>3rd place team, RTX (Raytheon) National Business Case Competition</figcaption></figure>
               </div>
               <span class="tl-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
               <div class="tl-right">
                 <div class="tl-stats">
-                  <div><b>3rd</b><span>place, RTX (Raytheon) National Business Case Competition</span></div>
                   <div><b>2nd</b><span>place, Microsoft AI Hackathon</span></div>
                 </div>
-              </div>
-            </li>
-
-            <li class="tl-item tl-side">
-              <div class="tl-left">
-                <p class="tl-when">May 2026 – Aug 2026 · alongside MBA</p>
-                <h4>RTX (Raytheon)</h4>
-                <p class="tl-where">International Supply Chain Procurement</p>
-              </div>
-              <span class="tl-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
-              <div class="tl-right">
-                <div class="tl-stats">
-                  <div><b>125</b><span>third-party suppliers screened for due diligence</span></div>
-                  <div><b>638</b><span>suppliers monitored for delivery risk</span></div>
-                  <div><b>€20.6M</b><span>in purchase orders covered</span></div>
+                <div class="tl-photos">
+                  <figure class="wide"><img src="photos/ai-builder-blitz.jpg" width="960" height="720" loading="lazy" alt="Sam at the AI Builder Blitz in Northeastern's AI Makerspace"><figcaption>AI Builder Blitz (Microsoft AI Hackathon), 2nd place</figcaption></figure>
                 </div>
               </div>
-            </li>
-
-            <li class="tl-item tl-side">
-              <div class="tl-left">
-                <p class="tl-when">Oct 2026 – Present · alongside MBA</p>
-                <h4>AI Makerspace, Northeastern + Microsoft</h4>
-                <p class="tl-where">Working Student, AI Support</p>
-              </div>
-              <span class="tl-node" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="1"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
-              <div class="tl-right">
-                <p class="tl-roles">Coaching students on AI tools at the AI Support Hub and in workshops</p>
+              <div class="tl-during">
+                <p class="tl-during-head">Working while completing the MBA <span>Sep 2025 – May 2027</span></p>
+                <div class="tl-during-grid">
+                  <article class="tl-job tl-job-photo-side">
+                    <div class="tl-job-body">
+                    <p class="tl-when">May 2026 – Aug 2026 · Internship</p>
+                    <h5>RTX (Raytheon)</h5>
+                    <p class="tl-where">International Supply Chain Procurement</p>
+                    <div class="tl-stats">
+                      <div><b>125</b><span>third-party suppliers screened for due diligence</span></div>
+                      <div><b>638</b><span>suppliers monitored for delivery risk</span></div>
+                      <div><b>€20.6M</b><span>in purchase orders covered</span></div>
+                    </div>
+                    </div>
+                    <figure class="tl-job-photo"><img src="photos/raytheon-certificate.jpg" width="720" height="860" loading="lazy" alt="Sam holding a Certificate of Appreciation from Raytheon Saudi Arabia"><figcaption>Certificate of Appreciation, July 2026</figcaption></figure>
+                  </article>
+                  <article class="tl-job">
+                    <p class="tl-when">Oct 2026 – Present · Working student</p>
+                    <h5>AI Makerspace, Northeastern + Microsoft</h5>
+                    <p class="tl-where">AI Support</p>
+                    <p class="tl-roles">Coaching students, faculty and staff on AI tools at the AI Support Hub and in workshops</p>
+                  </article>
+                </div>
               </div>
             </li>
 
             <li class="tl-item tl-goal">
               <div class="tl-left">
-                <p class="tl-when">From July 2027</p>
+                <p class="tl-when">After May 2027</p>
                 <h4>Germany</h4>
                 <p class="tl-where">Hamburg · Frankfurt · Munich</p>
               </div>
@@ -254,14 +320,13 @@
               <p class="cred-title">CompTIA Security+</p>
               <p class="cred-meta">CompTIA · January 2024</p>
             </div>
-            <p class="frameworks"><strong>Frameworks:</strong> Familiar with DORA, ISO 22301, NIS2, and MaRisk</p>
+            <p class="frameworks"><strong>Frameworks:</strong> Familiar with DORA, ISO 22301, and NIS2</p>
           </div>
           <div>
             <h3 class="sub">Education</h3>
             <div class="cred">
               <p class="cred-title">Master of Business Administration (MBA)</p>
               <p class="cred-meta">Northeastern University, Boston · Sep 2025 – May 2027 (expected)</p>
-              <p class="cred-note">3rd Place, RTX (Raytheon) National Business Case Competition · 2nd Place, Microsoft AI Hackathon</p>
             </div>
             <div class="cred">
               <p class="cred-title">Bachelor of Science and Arts (BSA), Biology</p>
@@ -294,6 +359,11 @@
 
   </main>
 
+  <nav class="floats" aria-label="Shortcuts">
+    <a class="float-btn" href="#germany">Why Germany</a>
+    <a class="float-btn float-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
+  </nav>
+
   <footer class="site-footer">
     <p class="built-with">Designed using Claude Code</p>
   </footer>
@@ -306,8 +376,85 @@
           (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         var next = current === 'dark' ? 'light' : 'dark';
         root.setAttribute('data-theme', next);
-        try { localStorage.setItem('theme', next); } catch (e) {}
+        try { sessionStorage.setItem('theme', next); } catch (e) {}
       });
+
+      // Opener: as the reader scrolls, zoom in on Sam in the team photo and close a circle around his face,
+      // handing off to the round headshot in the header below
+      var opener = document.querySelector('.opener');
+      // Runs for everyone, including devices with reduce motion on: nothing moves by itself here,
+      // the zoom only follows the reader's own scrolling.
+      if (opener) {
+        opener.classList.add('live');
+        var oImg = opener.querySelector('.opener-photo img');
+        var oPhoto = opener.querySelector('.opener-photo');
+        var oShade = opener.querySelector('.opener-shade');
+        var oOne = opener.querySelector('.opener-one');
+        var oTwo = opener.querySelector('.opener-two');
+        var oCue = opener.querySelector('.opener-cue');
+        var clamp = function (v) { return Math.min(Math.max(v, 0), 1); };
+        var seg = function (p, a, b) { return clamp((p - a) / (b - a)); };
+        var smooth = function (t) { return t * t * (3 - 2 * t); };
+        var oStage = opener.querySelector('.opener-stage');
+        var heroEl = document.querySelector('.hero');
+        var heroPhoto = heroEl.querySelector('.hero-photo');
+        var FACE_X = 0.543, FACE_Y = 0.402; // Sam's face in the team photo (fraction of the image)
+        var oTick = false;
+        var stageTotal = function () { return opener.offsetHeight - oStage.offsetHeight; };
+        var updateOpener = function () {
+          oTick = false;
+          var W = oStage.clientWidth, H = oStage.clientHeight;
+          // the header section slides up under the final frame, so the closing circle lands on the headshot
+          heroEl.style.marginTop = (-H) + 'px';
+          var total = stageTotal();
+          var p = total > 0 ? clamp((58 - opener.getBoundingClientRect().top) / total) : 0;
+          var zoom = smooth(seg(p, 0.1, 0.8));
+          oImg.style.transform = 'scale(' + (1 + 2.4 * zoom).toFixed(3) + ')';
+          var close = smooth(seg(p, 0.5, 0.86));
+          var endR = heroPhoto.offsetWidth / 2;
+          var radius = Math.max(W, H) * (1 - close) + endR * close;
+          oPhoto.style.clipPath = 'circle(' + radius.toFixed(1) + 'px at ' + FACE_X * 100 + '% ' + FACE_Y * 100 + '%)';
+          // glide the circle (and the face inside it) to where the headshot sits
+          // keep the face centered on screen as the zoom grows, then glide it to the headshot's spot
+          var fx = FACE_X * W, fy = FACE_Y * H;
+          var tx = fx + (W / 2 - fx) * zoom, ty = fy + (H * 0.42 - fy) * zoom;
+          var move = smooth(seg(p, 0.62, 0.92));
+          tx += (W / 2 - tx) * move; ty += (heroPhoto.offsetTop + endR - ty) * move;
+          oPhoto.style.transform = 'translate(' + (tx - fx).toFixed(1) + 'px,' + (ty - fy).toFixed(1) + 'px)';
+          oShade.style.opacity = (0.55 * (1 - seg(p, 0.1, 0.4))).toFixed(3);
+          oOne.style.opacity = (1 - seg(p, 0.1, 0.26)).toFixed(3);
+          oTwo.style.opacity = (seg(p, 0.3, 0.42) * (1 - seg(p, 0.66, 0.78))).toFixed(3);
+          oCue.style.opacity = (1 - seg(p, 0.02, 0.1)).toFixed(3);
+          // the header (with the headshot) fades in over the last frame
+          var show = seg(p, 0.9, 0.99);
+          heroEl.style.opacity = show.toFixed(3);
+          heroEl.style.pointerEvents = show > 0.5 ? '' : 'none';
+        };
+        // "Scroll" cue: jump to the end of the opener, where the header is fully shown
+        oCue.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({ top: opener.offsetTop - 58 + stageTotal() + 1, behavior: 'smooth' });
+        });
+        window.addEventListener('scroll', function () { if (!oTick) { oTick = true; requestAnimationFrame(updateOpener); } }, { passive: true });
+        window.addEventListener('resize', updateOpener);
+        updateOpener();
+      }
+
+      // Floating shortcuts (bottom right): appear after the header; hidden while the 3D story fills a phone screen
+      var floats = document.querySelector('.floats');
+      var hero = document.querySelector('.hero');
+      var storyEl = document.getElementById('story');
+      var floatTick = false;
+      var updateFloats = function () {
+        floatTick = false;
+        var past = hero.getBoundingClientRect().bottom < 0;
+        var sr = storyEl.getBoundingClientRect();
+        var inStory = sr.top < 60 && sr.bottom > window.innerHeight;
+        floats.classList.toggle('on', past && !(inStory && window.innerWidth < 760));
+      };
+      window.addEventListener('scroll', function () { if (!floatTick) { floatTick = true; requestAnimationFrame(updateFloats); } }, { passive: true });
+      window.addEventListener('resize', updateFloats);
+      updateFloats();
 
       // Timeline: fill the center spine and reveal entries as the reader scrolls
       var tl = document.getElementById('timeline');

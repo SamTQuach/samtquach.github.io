@@ -37,7 +37,8 @@ async function init() {
   scene.fog = new THREE.Fog(BG, 40, 120);
   const camera = new THREE.PerspectiveCamera(30, 16 / 9, 0.1, 400);
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1a1a, 1.25));
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x1a1a1a, 1.25);
+  scene.add(hemi);
   const sun = new THREE.DirectionalLight(0xffffff, 2.6);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -50,9 +51,30 @@ async function init() {
   floor.rotation.x = -Math.PI / 2; floor.position.x = EDGE - 125;
   floor.receiveShadow = true;
   scene.add(floor);
-  const grid = new THREE.GridHelper(250, 250, 0x353535, 0x272727);
-  grid.position.set(EDGE - 125, 0.003, 0);
-  scene.add(grid);
+  let grid = null;
+
+  // Light and dark versions of the stage, following the page theme (device setting unless the visitor toggles it)
+  const THEMES = {
+    dark: { bg: 0x0e0e0e, floor: 0x141414, grid: [0x353535, 0x272727], ground: 0x1a1a1a, hemi: 1.25, fade: '#0e0e0e' },
+    light: { bg: 0xe8e7e3, floor: 0xdcdad5, grid: [0xb4b2ad, 0xc8c6c1], ground: 0x8c8a86, hemi: 1.05, fade: '#e8e7e3' },
+  };
+  const isDark = () => {
+    const t = document.documentElement.getAttribute('data-theme');
+    return t ? t === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  };
+  let fadeColor = THEMES.dark.fade;
+  function applyTheme() {
+    const T = isDark() ? THEMES.dark : THEMES.light;
+    scene.background.setHex(T.bg); scene.fog.color.setHex(T.bg);
+    floor.material.color.setHex(T.floor);
+    hemi.groundColor.setHex(T.ground); hemi.intensity = T.hemi;
+    if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
+    grid = new THREE.GridHelper(250, 250, T.grid[0], T.grid[1]);
+    grid.position.set(EDGE - 125, 0.003, 0);
+    scene.add(grid);
+    fadeColor = T.fade;
+  }
+  applyTheme();
 
   // ---------- geometry helpers ----------
   const V = (x, y, z) => new THREE.Vector3(x, y, z);
@@ -451,6 +473,13 @@ async function init() {
   const lHelmet = mk(mergeGeometries(helmetParts(0xf4f4f4, 0x1f6fe5, 0)), pelvis, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0.05 }));
   lHelmet.position.y = 0.87;
   const vest = mk(new THREE.CapsuleGeometry(0.225, 0.3, 4, 14).scale(1, 1, 0.8).translate(0, 0.29, 0), pelvis, new THREE.MeshStandardMaterial({ color: 0xf07c00, roughness: 0.4 }));
+  // handheld radio clipped to the front of the life vest (a child of the vest, so it comes and goes with it)
+  mk(mergeGeometries([
+    colorize(new THREE.BoxGeometry(0.085, 0.15, 0.05).translate(0.1, 0.42, 0.2), 0x1c1c1c),
+    colorize(new THREE.CylinderGeometry(0.012, 0.012, 0.12, 8).translate(0.125, 0.55, 0.2), 0x1c1c1c),
+    colorize(new THREE.BoxGeometry(0.05, 0.035, 0.006).translate(0.1, 0.455, 0.226), 0x8fd14f),
+    colorize(new THREE.BoxGeometry(0.03, 0.06, 0.03).translate(0.1, 0.33, 0.19), 0x2c2c2c),
+  ]), vest, vcMat);
   const joints = {};
   for (const s of [-1, 1]) {
     const k = s > 0 ? 'P' : 'N';
@@ -729,7 +758,8 @@ async function init() {
   banner.position.set(M.x, 4.6, M.z + 0.91); scene.add(banner);
 
   const HANG = { ...NEUTRAL, shPx: -2.5, shPz: 0.15, elPx: -0.5 };
-  const worldPath = mkPath([HOOK_POS, V(-38, 0, -14), G]);
+  // step back from the wall and walk around its left end before heading to Germany (never through the wall)
+  const worldPath = mkPath([HOOK_POS, V(-35, 0, -8.2), V(-36.4, 0, -9.0), V(-36.8, 0, -12), G]);
   const sG = worldPath.L; // distance at Germany
   const certPath = mkPath([G, V(-61, 0, -40), CERT_STAND]);
   const mbaPath = mkPath([CERT_STAND, V(-52, 0, -55), MBA_STAND]);
@@ -800,7 +830,8 @@ async function init() {
   }
   const speechEl = stage.querySelector('.speech');
   const fadeEl = document.createElement('div');
-  fadeEl.style.cssText = 'position:absolute;inset:0;background:#0e0e0e;pointer-events:none;opacity:0;';
+  fadeEl.style.cssText = 'position:absolute;inset:0;pointer-events:none;opacity:0;';
+  fadeEl.style.background = fadeColor;
   stage.insertBefore(fadeEl, stage.querySelector('.story-overlay'));
 
   // ---------- callouts ----------
@@ -970,7 +1001,7 @@ async function init() {
     const idle = performance.now() - lastScroll > 1300;
     if (!idle || p > 0.985) { hint.classList.add('off'); return; }
     const next = chapterEls[ch + 1];
-    hintText.textContent = ch === 3 ? 'Keep scrolling · One more chapter'
+    hintText.textContent = ch === 3 ? 'Keep scrolling · 1 more chapter'
       : next ? `Keep scrolling · Next: ${next.textContent.replace(/^\s*\d+\s*/, '')}` : 'Keep scrolling · Almost there';
     hint.classList.remove('off');
   }
@@ -1008,6 +1039,10 @@ async function init() {
     target = progressFromScroll();
     if (!gliding && target !== progress) { gliding = true; requestAnimationFrame(glide); }
   };
+
+  const retheme = () => { applyTheme(); fadeEl.style.background = fadeColor; frame(); };
+  new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
 
   updateSea(0);
   progress = target = progressFromScroll();
