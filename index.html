@@ -11,9 +11,9 @@
     try { var t = sessionStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
   <!-- Bump ?v= on every update so browsers fetch the new files instead of a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-09e">
+  <link rel="stylesheet" href="styles.css?v=2026-12-09h">
   <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
-  <script type="module" src="js/story.js?v=2026-12-09e"></script>
+  <script type="module" src="js/story.js?v=2026-12-09h"></script>
 </head>
 <body>
 
@@ -148,7 +148,7 @@
             <li class="tl-item tl-note tl-dim">
               <div class="tl-left">
                 <p class="tl-when">Jun 2015 – Jul 2015</p>
-                <h4>MD Anderson Cancer Center</h4>
+                <h4>MD Anderson Cancer Treatment Center Intern</h4>
               </div>
               <span class="tl-node" aria-hidden="true"></span>
               <div class="tl-right"></div>
@@ -162,10 +162,7 @@
               </div>
               <span class="tl-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
               <div class="tl-right">
-                <div class="tl-stats">
-                  <div><b>Cum Laude</b><span>Presidential Honors</span></div>
-                </div>
-                <p class="tl-roles">Business of Healthcare Certificate (healthcare management, operations, insurance)</p>
+                <p class="tl-roles">Business of Healthcare Certificate</p>
               </div>
               <div class="tl-during tl-dim">
                 <p class="tl-during-head">Working while completing the degree</p>
@@ -344,11 +341,12 @@
   </main>
 
   <nav class="floats" aria-label="Jump to a section">
-    <a class="float-btn" href="#germany">Why Germany</a>
-    <a class="float-btn" href="#experience">Experience</a>
-    <a class="float-btn" href="#credentials">Credentials</a>
-    <a class="float-btn" href="#contact">Contact</a>
-    <a class="float-btn float-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
+    <a class="float-btn float-link" href="#germany">Why Germany</a>
+    <a class="float-btn float-link" href="#experience">Experience</a>
+    <a class="float-btn float-link" href="#credentials">Credentials</a>
+    <a class="float-btn float-link" href="#contact">Contact</a>
+    <button class="float-btn float-menu" type="button" aria-expanded="false">Jump to<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    <a class="float-btn float-top" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>Back to top</span></a>
   </nav>
 
   <footer class="site-footer">
@@ -437,6 +435,11 @@
         var inStory = sr.top < 60 && sr.bottom > window.innerHeight;
         floats.classList.toggle('on', past && !(inStory && window.innerWidth < 760));
       };
+      var floatMenu = floats.querySelector('.float-menu');
+      var setMenu = function (open) { floats.classList.toggle('open', open); floatMenu.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+      floatMenu.addEventListener('click', function () { setMenu(!floats.classList.contains('open')); });
+      Array.prototype.forEach.call(floats.querySelectorAll('a'), function (a) { a.addEventListener('click', function () { setMenu(false); }); });
+      document.addEventListener('click', function (e) { if (!floats.contains(e.target)) setMenu(false); });
       window.addEventListener('scroll', function () { if (!floatTick) { floatTick = true; requestAnimationFrame(updateFloats); } }, { passive: true });
       window.addEventListener('resize', updateFloats);
       updateFloats();

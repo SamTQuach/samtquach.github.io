@@ -707,3 +707,26 @@ a:hover { color: var(--accent-strong); }
   .float-btn { height: 32px; min-width: 104px; padding: 0 10px; font-size: 0.76rem; }
   .float-top { min-width: 0; width: 32px; padding: 0; }
 }
+/* Raytheon and AI Makerspace photos: same portrait frame so the two cards match */
+.tl-job-photo-side .tl-job-photo img { aspect-ratio: 4 / 5; width: 100%; height: auto; object-fit: cover; }
+.tl-job-photo-side .tl-job-photo img[src*="ai-makerspace"] { object-position: 56% 50%; }
+.tl-job-photo-side .tl-job-photo img[src*="raytheon-certificate"] { object-position: 50% 40%; }
+/* On phones the credit sits under the photo instead of covering it */
+@media (max-width: 760px) {
+  .tl-job-photo-side { grid-template-columns: minmax(0, 1fr) 132px; }
+  .credit { position: static; display: block; margin-top: 4px; padding: 0; background: none; color: var(--muted); font-size: 0.6rem; font-weight: 600; }
+}
+/* "Jump to" menu: desktop shows the full stack; phones show one button that opens it */
+.float-menu { display: none; font: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; gap: 6px; }
+.float-menu svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.floats.open .float-menu svg { transform: rotate(180deg); }
+@media (max-width: 760px) {
+  .floats { display: grid; grid-template-columns: auto auto; justify-content: end; justify-items: end; }
+  .float-menu { display: inline-flex; min-width: 0; }
+  .float-link { display: none; }
+  .floats.open .float-link { display: inline-flex; grid-column: 1 / -1; width: 100%; justify-content: flex-start; }
+}
+/* Back to top: labelled, not just an arrow */
+.float-top { width: auto; min-width: 120px; padding: 0 14px; gap: 6px; justify-content: flex-start; }
+.float-top svg { width: 16px; height: 16px; }
+@media (max-width: 760px) { .float-top { width: auto; min-width: 0; padding: 0 10px; } }
