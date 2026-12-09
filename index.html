@@ -11,20 +11,15 @@
     try { var t = sessionStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
   <!-- Bump ?v= on every update so browsers fetch the new files instead of a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-09c">
+  <link rel="stylesheet" href="styles.css?v=2026-12-09e">
   <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
-  <script type="module" src="js/story.js?v=2026-12-09c"></script>
+  <script type="module" src="js/story.js?v=2026-12-09e"></script>
 </head>
 <body>
 
   <header class="site-header">
     <nav class="nav" aria-label="Main">
       <a class="nav-brand" href="#top">Sam Quach</a>
-      <ul class="nav-links">
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#credentials">Credentials</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
       <div class="nav-cta">
         <a class="nav-btn nav-btn-email" href="mailto:Sam.t.q@protonmail.com?subject=Business%20Continuity%20opportunity">Email me</a>
         <a class="nav-btn nav-btn-linkedin" href="https://www.linkedin.com/in/samtquach" target="_blank" rel="noopener">LinkedIn</a>
@@ -348,8 +343,11 @@
 
   </main>
 
-  <nav class="floats" aria-label="Shortcuts">
+  <nav class="floats" aria-label="Jump to a section">
     <a class="float-btn" href="#germany">Why Germany</a>
+    <a class="float-btn" href="#experience">Experience</a>
+    <a class="float-btn" href="#credentials">Credentials</a>
+    <a class="float-btn" href="#contact">Contact</a>
     <a class="float-btn float-top" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></a>
   </nav>
 

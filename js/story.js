@@ -819,9 +819,9 @@ async function init() {
       return { ...base, pos: G.clone().setY(hop), rot: 0.2, pose };
     }
     if (q < 0.62) return { ...base, pos: G.clone(), rot: 0.2, pose: STAND };
-    if (q < 0.75) { const s = span(q, 0.62, 0.75) * certPath.L; return walking(certPath, s, 0.2, STAND, s); }
+    if (q < 0.67) { const s = span(q, 0.62, 0.67) * certPath.L; return walking(certPath, s, 0.2, STAND, s); }
     const endC = at(certPath, certPath.L), phC = certPath.L / STRIDE * Math.PI;
-    if (q < 0.81) { const t = ease(span(q, 0.75, 0.78)); return { ...base, pos: CERT_STAND, rot: lerpAngle(endC.rot, -0.35, t), pose: mixPose(walk(phC), STAND, t) }; }
+    if (q < 0.81) { const t = ease(span(q, 0.67, 0.7)); return { ...base, pos: CERT_STAND, rot: lerpAngle(endC.rot, -0.35, t), pose: mixPose(walk(phC), STAND, t) }; }
     if (q < 0.86) { const s = span(q, 0.81, 0.86) * mbaPath.L; return walking(mbaPath, s, -0.35, STAND, s); }
     const endM = at(mbaPath, mbaPath.L), phM = mbaPath.L / STRIDE * Math.PI;
     if (q < END) { const t = ease(span(q, 0.86, 0.88)); return { ...base, pos: MBA_STAND, rot: lerpAngle(endM.rot, 0, t), pose: mixPose(walk(phM), STAND, t), cap: ease(span(q, 0.87, 0.9)) }; }
@@ -838,8 +838,8 @@ async function init() {
     if (q < 0.29) return camE1;
     // camera pulls up and over to Germany while Sam is in the air, and watches him land
     if (q < 0.4) return blend(camE1, worldCam(G, 0), ease(span(q, 0.29, 0.4)), false);
-    if (q < 0.7) return worldCam(q < 0.52 ? G : lpos, ease(span(q, 0.48, 0.53)) * (1 - ease(span(q, 0.6, 0.65))));
-    if (q < 0.77) return blend(worldCam(lpos, 0), camE3, ease(span(q, 0.7, 0.77)), false);
+    if (q < 0.64) return worldCam(q < 0.52 ? G : lpos, ease(span(q, 0.48, 0.53)) * (1 - ease(span(q, 0.58, 0.62))));
+    if (q < 0.7) return blend(worldCam(lpos, 0), camE3, ease(span(q, 0.64, 0.7)), false);
     if (q < 0.81) return camE3;
     if (q < 0.86) return blend(camE3, camE4, ease(span(q, 0.81, 0.86)), true);
     if (q < END) return camE4;
@@ -867,7 +867,7 @@ async function init() {
       pack: { anchor: () => leader.position.clone().setY(1.3), range: jr(0.2, 0.29) },
       world: { anchor: () => leader.position.clone().add(V(0, 1.2, 0)), range: jr(0.38, 0.5) },
       germany: { anchor: V(G.x, 0.4, G.z), range: jr(0.51, 0.63), noArrow: true },
-      cert: { anchor: V(CERT.x, 2.6, CERT.z + 0.1), range: jr(0.765, 0.82) },
+      cert: { anchor: V(CERT.x, 2.6, CERT.z + 0.1), range: jr(0.7, 0.82) },
       mba: { anchor: V(M.x, 4.6, M.z + 0.95), range: jr(0.875, END) },
     });
   }

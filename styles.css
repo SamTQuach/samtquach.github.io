@@ -690,3 +690,20 @@ a:hover { color: var(--accent-strong); }
 @media (max-width: 760px) { .opener-side { width: 36px; top: 12%; bottom: 24%; } }/* keep the opener text panel clear of the left scroll bar */
 @media (min-width: 761px) { .opener-text { left: 80px; } }
 @media (max-width: 760px) { .opener-side { bottom: 46%; } }
+/* Header buttons: same height, text centered */
+.nav-cta { align-items: center; }
+.nav-btn, .nav-btn-copy { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding-top: 0; padding-bottom: 0; line-height: 1; box-sizing: border-box; border: 1px solid transparent; }
+.nav-btn-email { border-color: #d11f27; }
+.nav-btn-linkedin { border-color: #0a66c2; }
+.nav-btn-copy { border-color: var(--hero-muted); }
+@media (max-width: 760px) { .nav-btn, .nav-btn-copy { height: 30px; } }
+
+/* Section shortcuts: a vertical stack at the bottom right, shown only after the top section */
+.floats { flex-direction: column; align-items: flex-end; gap: 6px; }
+.float-btn { height: 36px; min-width: 120px; justify-content: flex-start; }
+.float-top { min-width: 0; width: 36px; justify-content: center; }
+@media (max-width: 760px) {
+  .floats { gap: 5px; }
+  .float-btn { height: 32px; min-width: 104px; padding: 0 10px; font-size: 0.76rem; }
+  .float-top { min-width: 0; width: 32px; padding: 0; }
+}
