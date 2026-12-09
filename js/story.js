@@ -18,7 +18,8 @@ async function init() {
   const canvas = stage.querySelector('canvas');
   const arrowsSvg = stage.querySelector('.story-arrows');
   const hint = stage.querySelector('.scroll-hint');
-  const chapterEls = [...stage.querySelectorAll('.chapters button')];
+  const chaptersNav = stage.querySelector('.chapters');
+  const chapterEls = [...chaptersNav.querySelectorAll('button')];
   const hintText = hint.querySelector('.hint-text');
   const progressBar = stage.querySelector('.story-progress i');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -761,6 +762,7 @@ async function init() {
   // step back from the wall and walk around its left end before heading to Germany (never through the wall)
   const worldPath = mkPath([HOOK_POS, V(-35, 0, -8.2), V(-36.4, 0, -9.0), V(-36.8, 0, -12), G]);
   const sG = worldPath.L; // distance at Germany
+  const DROP_H = 22; // how high Sam flies before dropping onto Germany
   const certPath = mkPath([G, V(-61, 0, -40), CERT_STAND]);
   const mbaPath = mkPath([CERT_STAND, V(-52, 0, -55), MBA_STAND]);
 
@@ -798,11 +800,25 @@ async function init() {
       const w = at(path, s);
       return { ...base, pos: w.pos, rot: lerpAngle(fromRot, w.rot, ease(d0 / TURN)), pose: mixPose(fromPose, walk(s / STRIDE * Math.PI), ease(d0 / 1.0)) };
     };
-    if (q < 0.52) { const s = span(q, 0.29, 0.52) * sG; return walking(worldPath, s, Math.PI, NEUTRAL, s); }
-    if (q < 0.62) {
-      const t = ease(span(q, 0.52, 0.555));
-      return { ...base, pos: G.clone(), rot: lerpAngle(at(worldPath, sG - 0.01).rot, 0.2, t), pose: mixPose(walk(sG / STRIDE * Math.PI), STAND, t) };
+    // backpack on: crouch and launch straight up out of frame...
+    if (q < 0.35) {
+      const t = span(q, 0.29, 0.35);
+      const pose = t < 0.25 ? mixPose(NEUTRAL, CROUCH, t / 0.25) : mixPose(CROUCH, AIR, Math.min((t - 0.25) / 0.3, 1));
+      return { ...base, pos: HOOK_POS.clone().setY(t < 0.25 ? 0 : DROP_H * Math.pow((t - 0.25) / 0.75, 2)), rot: Math.PI, pose };
     }
+    // ...then fall from the sky onto the Germany flag
+    if (q < 0.46) {
+      const t = span(q, 0.35, 0.46);
+      return { ...base, pos: G.clone().setY(DROP_H * (1 - t * t)), rot: 0.2, pose: AIR };
+    }
+    // land with a small bounce and stand up
+    if (q < 0.52) {
+      const t = span(q, 0.46, 0.52);
+      const hop = t < 0.5 ? 0.35 * Math.sin(Math.PI * t * 2) : 0;
+      const pose = t < 0.3 ? mixPose(AIR, CROUCH, t / 0.3) : mixPose(CROUCH, STAND, ease((t - 0.3) / 0.7));
+      return { ...base, pos: G.clone().setY(hop), rot: 0.2, pose };
+    }
+    if (q < 0.62) return { ...base, pos: G.clone(), rot: 0.2, pose: STAND };
     if (q < 0.75) { const s = span(q, 0.62, 0.75) * certPath.L; return walking(certPath, s, 0.2, STAND, s); }
     const endC = at(certPath, certPath.L), phC = certPath.L / STRIDE * Math.PI;
     if (q < 0.81) { const t = ease(span(q, 0.75, 0.78)); return { ...base, pos: CERT_STAND, rot: lerpAngle(endC.rot, -0.35, t), pose: mixPose(walk(phC), STAND, t) }; }
@@ -820,8 +836,9 @@ async function init() {
   const camE5 = { t: V(MBA_STAND.x, 1.3, MBA_STAND.z), dir: V(0.2, 0.16, 0.97).normalize(), dist: 5.0, need: 2.2 };
   function journeyCam(q, lpos, blend) {
     if (q < 0.29) return camE1;
-    if (q < 0.36) return blend(camE1, worldCam(lpos, 0), ease(span(q, 0.29, 0.36)), false);
-    if (q < 0.7) return worldCam(lpos, ease(span(q, 0.48, 0.53)) * (1 - ease(span(q, 0.6, 0.65))));
+    // camera pulls up and over to Germany while Sam is in the air, and watches him land
+    if (q < 0.4) return blend(camE1, worldCam(G, 0), ease(span(q, 0.29, 0.4)), false);
+    if (q < 0.7) return worldCam(q < 0.52 ? G : lpos, ease(span(q, 0.48, 0.53)) * (1 - ease(span(q, 0.6, 0.65))));
     if (q < 0.77) return blend(worldCam(lpos, 0), camE3, ease(span(q, 0.7, 0.77)), false);
     if (q < 0.81) return camE3;
     if (q < 0.86) return blend(camE3, camE4, ease(span(q, 0.81, 0.86)), true);
@@ -848,7 +865,7 @@ async function init() {
     const jr = (a, b) => [S + a * (1 - S), S + b * (1 - S)];
     Object.assign(callouts, {
       pack: { anchor: () => leader.position.clone().setY(1.3), range: jr(0.2, 0.29) },
-      world: { anchor: () => leader.position.clone().setY(1.9), range: jr(0.33, 0.49) },
+      world: { anchor: () => leader.position.clone().add(V(0, 1.2, 0)), range: jr(0.38, 0.5) },
       germany: { anchor: V(G.x, 0.4, G.z), range: jr(0.51, 0.63), noArrow: true },
       cert: { anchor: V(CERT.x, 2.6, CERT.z + 0.1), range: jr(0.765, 0.82) },
       mba: { anchor: V(M.x, 4.6, M.z + 0.95), range: jr(0.875, END) },
@@ -988,7 +1005,8 @@ async function init() {
     renderer.render(scene, camera);
     drawCallouts(p, introT > 2.0);
     const ch = JOURNEY && p >= S ? 4 : p < K.walk1[1] ? 0 : p < K.walk2[1] ? 1 : p < K.walk3[0] + 0.03 ? 2 : 3;
-    chapterEls.forEach((el, i) => { el.classList.toggle('on', i === ch); el.setAttribute('aria-current', i === ch ? 'step' : 'false'); });
+    chaptersNav.classList.toggle('off', ch === 0 || ch >= chapterEls.length - 1);
+    chapterEls.forEach((el, i) => { el.classList.toggle('past', i <= ch); el.tabIndex = i <= ch ? -1 : 0; });
     if (progressBar) progressBar.style.width = (p * 100).toFixed(2) + '%';
     updateHint(p, ch);
   }

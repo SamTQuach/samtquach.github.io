@@ -181,7 +181,7 @@ a:hover { color: var(--accent-strong); }
 .facts dd { margin: 0; font-size: 0.95rem; line-height: 1.45; }
 
 /* 3D story: a tall scroll track with a sticky stage */
-.story { position: relative; height: 1270vh; background: var(--story-bg); }
+.story { position: relative; height: 890vh; background: var(--story-bg); }
 .story-stage { position: sticky; top: 58px; height: calc(100vh - 58px); min-height: 360px; overflow: hidden; }
 .story-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .story-overlay { position: absolute; inset: 0; pointer-events: none; }
@@ -625,3 +625,68 @@ a:hover { color: var(--accent-strong); }
 .tl-left-photo + .tl-left-stat { margin-top: 18px; }
 /* Summary hook line */
 .lead strong { display: block; margin-bottom: 6px; font-family: var(--serif); font-weight: normal; font-size: 1.35em; line-height: 1.25; color: var(--hero-text); }
+
+/* ---- 2026-12-09 updates ---- */
+/* Copy email button in the sticky header */
+.nav-btn-copy {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  background: transparent; color: var(--nav-text); border: 1px solid var(--hero-muted); padding: 6px 12px;
+}
+.nav-btn-copy:hover, .nav-btn-copy:focus-visible { border-color: var(--hero-accent); color: var(--hero-accent); }
+.nav-btn-copy svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; }
+.nav-btn-copy.copied { border-color: #2f9e44; color: #2f9e44; }
+@media (max-width: 760px) {
+  .nav-btn-copy { padding: 5px 8px; }
+  .nav-btn-copy .copy-label { display: none; }
+  .nav-btn-copy.copied .copy-label { display: inline; font-size: 0.75rem; }
+}
+
+/* Largest scope, right under the summary */
+.hero-scope { display: flex; justify-content: center; gap: 56px; margin: 6px auto 30px; }
+.hero-scope div { text-align: center; }
+.hero-scope b {
+  display: block; font-family: var(--serif); font-weight: normal; font-size: clamp(3rem, 7vw, 4.6rem); line-height: 1;
+  color: var(--hero-accent); font-variant-numeric: lining-nums tabular-nums; letter-spacing: -0.02em;
+}
+.hero-scope span { display: block; margin-top: 6px; font-weight: 600; font-size: 0.95rem; color: var(--hero-text); }
+@media (max-width: 520px) { .hero-scope { gap: 28px; } }
+
+/* Scroll cues are labels, not links */
+.scroll-cue { cursor: default; }
+.opener-cue { cursor: default; pointer-events: none; }
+.opener-side {
+  position: absolute; top: 50%; transform: translateY(-50%); pointer-events: none;
+  display: grid; place-items: center; width: 48px; height: 64px; background: rgba(14, 14, 14, 0.8);
+}
+.opener-side-left { left: 14px; }
+.opener-side-right { right: 14px; }
+.opener-side svg { width: 30px; height: 30px; fill: none; stroke: #ffd400; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: cue 1.4s ease-in-out infinite; }
+@media (max-width: 760px) { .opener-side { width: 38px; height: 52px; } .opener-side-left { left: 8px; } .opener-side-right { right: 8px; } .opener-side svg { width: 24px; height: 24px; } }
+
+/* Photo credits: a small tag in the corner of the photo (no captions) */
+.tl-photos figure, .tl-left-photo, .tl-job-photo { position: relative; }
+.credit {
+  position: absolute; right: 6px; bottom: 6px; padding: 2px 7px; background: rgba(0, 0, 0, 0.6); color: #ffffff;
+  font-size: 0.62rem; font-weight: 600; letter-spacing: 0.02em; line-height: 1.5; pointer-events: none;
+}
+
+/* Floating shortcuts: further in from the edge so a scrollbar never covers them */
+.floats { right: calc(28px + env(safe-area-inset-right, 0px)); bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 760px) { .floats { right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); } }
+
+/* 3D chapter tabs: hidden during chapter 1, then list only the chapters still ahead */
+.chapters { transition: opacity .3s ease; }
+.chapters.off { opacity: 0; pointer-events: none; }
+.chapters button.past { display: none; }
+/* Opener side cues: tall bars running most of the screen height, with chevrons rippling downward */
+.opener-side {
+  top: 10%; bottom: 10%; height: auto; transform: none; width: 46px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
+}
+.opener-side svg { animation: cue-fade 1.6s ease-in-out infinite; }
+.opener-side svg:nth-child(2) { animation-delay: .25s; }
+.opener-side svg:nth-child(3) { animation-delay: .5s; }
+@keyframes cue-fade { 0%, 100% { opacity: .35; transform: translateY(-4px); } 50% { opacity: 1; transform: translateY(6px); } }
+@media (max-width: 760px) { .opener-side { width: 36px; top: 12%; bottom: 24%; } }/* keep the opener text panel clear of the left scroll bar */
+@media (min-width: 761px) { .opener-text { left: 80px; } }
+@media (max-width: 760px) { .opener-side { bottom: 46%; } }

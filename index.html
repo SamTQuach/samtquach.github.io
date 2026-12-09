@@ -11,9 +11,9 @@
     try { var t = sessionStorage.getItem('theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}
   </script>
   <!-- Bump ?v= on every update so browsers fetch the new files instead of a cached copy -->
-  <link rel="stylesheet" href="styles.css?v=2026-12-07l">
+  <link rel="stylesheet" href="styles.css?v=2026-12-09c">
   <script type="importmap">{ "imports": { "three": "./js/vendor/three.module.min.js" } }</script>
-  <script type="module" src="js/story.js?v=2026-12-07l"></script>
+  <script type="module" src="js/story.js?v=2026-12-09c"></script>
 </head>
 <body>
 
@@ -28,6 +28,7 @@
       <div class="nav-cta">
         <a class="nav-btn nav-btn-email" href="mailto:Sam.t.q@protonmail.com?subject=Business%20Continuity%20opportunity">Email me</a>
         <a class="nav-btn nav-btn-linkedin" href="https://www.linkedin.com/in/samtquach" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="nav-btn nav-btn-copy copy-email" type="button" data-email="Sam.t.q@protonmail.com" aria-label="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span class="copy-label">Copy email</span></button>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch light or dark theme">
         <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
@@ -52,7 +53,9 @@
         <div class="opener-text opener-two">
           <p class="opener-line">Now I keep organizations running when things go wrong.</p>
         </div>
-        <a class="opener-cue" href="#intro">Scroll<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></a>
+        <div class="opener-cue" aria-hidden="true">Scroll<svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></div>
+        <div class="opener-side opener-side-left" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></div>
+        <div class="opener-side opener-side-right" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg><svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></div>
       </div>
     </section>
 
@@ -66,18 +69,22 @@
           self-audits, designed crisis exercises, and briefed senior leaders on what could go wrong and how we’d respond:
           the same work DORA and ISO 22301 ask for. As a Certified Business Continuity Professional, I’m bringing it to Germany.
         </p>
+        <div class="hero-scope" aria-label="Largest scope of responsibility">
+          <div><b>€4.2B</b><span>facility operations directed</span></div>
+          <div><b>5,000</b><span>personnel</span></div>
+        </div>
         <p class="frameworks-strip"><span>Familiar with</span> <b>DORA</b> <b>ISO 22301</b> <b>NIS2</b></p>
         <div class="actions">
           <a class="btn btn-red" href="mailto:Sam.t.q@protonmail.com?subject=Business%20Continuity%20opportunity">Email me</a>
           <a class="btn btn-linkedin" href="https://www.linkedin.com/in/samtquach" target="_blank" rel="noopener">LinkedIn</a>
         </div>
-        <a class="scroll-cue" href="#story">
-          <span>Scroll to see my work in 3D</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg>
-        </a>
+        <div class="scroll-cue" aria-hidden="true">
+          <span>Scroll to see my work</span>
+          <svg viewBox="0 0 24 24"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg>
+        </div>
         <dl class="facts">
           <div><dt>Availability</dt><dd>After May 2027</dd></div>
-          <div><dt>Relocating to</dt><dd>Germany (preferred: Hamburg, Frankfurt, Munich)</dd></div>
+          <div><dt>Relocating to</dt><dd>Germany</dd></div>
           <div><dt>German</dt><dd>A1, currently studying</dd></div>
         </dl>
       </div>
@@ -122,7 +129,7 @@
           <div class="speech" data-journey hidden lang="de">Ich möchte nach Deutschland ziehen!</div>
         </div>
         <nav class="chapters" aria-label="Story chapters">
-          <span class="chapters-label">Jump to</span>
+          <span class="chapters-label">Skip to:</span>
           <button type="button" data-ch="0"><span>01</span> Emergency response</button>
           <button type="button" data-ch="1"><span>02</span> Second-line oversight</button>
           <button type="button" data-ch="2"><span>03</span> Training &amp; exercises</button>
@@ -132,22 +139,6 @@
         <div class="story-progress" aria-hidden="true"><i></i></div>
         <div class="scroll-hint" aria-hidden="true"><span class="mouse"><i></i></span><span class="hint-text">Keep scrolling to play the story</span><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div>
         <a class="skip-story" href="#experience">Skip to experience<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></a>
-      </div>
-    </section>
-
-    <section class="scope" aria-label="Largest scope of responsibility">
-      <div class="container">
-        <p class="scope-kicker">Largest scope of responsibility</p>
-        <div class="scope-grid">
-          <div>
-            <p class="scope-num">€4.2B</p>
-            <p class="scope-label">facility operations directed</p>
-          </div>
-          <div>
-            <p class="scope-num">5,000</p>
-            <p class="scope-label">personnel</p>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -165,9 +156,7 @@
                 <h4>MD Anderson Cancer Center</h4>
               </div>
               <span class="tl-node" aria-hidden="true"></span>
-              <div class="tl-right">
-                <p class="tl-roles">Cancer Treatment School Intern, 1 of 8 selected from 200 applicants. Houston, USA</p>
-              </div>
+              <div class="tl-right"></div>
             </li>
 
             <li class="tl-item">
@@ -189,7 +178,6 @@
                   <article class="tl-job">
                     <p class="tl-when">Jun 2016 – Dec 2016 · Student job</p>
                     <h5>Event Parking Coordinator, UT Austin</h5>
-                    <p class="tl-roles">Event traffic control, barrier placement, and daily cash accounting</p>
                   </article>
                 </div>
               </div>
@@ -208,11 +196,10 @@
                   <div><b>5,000</b><span>personnel in a €4.2B facility</span></div>
                   <div><b>95%</b><span>score on the largest preparedness certification in the organization’s history</span></div>
                   <div><b>#1</b><span>of 22 units for exercises designed</span></div>
-                  <div><b>Jan 2024</b><span>CompTIA Security+ (cybersecurity)</span></div>
+                  <div><b>Security+</b><span>CompTIA cybersecurity certification, Jan 2024</span></div>
                 </div>
-                <p class="tl-roles">Emergency Response &amp; Business Continuity Manager · Operations &amp; Training Manager · Security &amp; Privacy Compliance Manager</p>
                 <div class="tl-photos">
-                  <figure><img src="photos/navy-portrait.jpg" width="640" height="896" loading="lazy" alt="Sam Quach in U.S. Navy uniform"><figcaption>United States Navy</figcaption></figure>
+                  <figure><img src="photos/navy-portrait.jpg" width="640" height="896" loading="lazy" alt="Sam Quach in U.S. Navy uniform"></figure>
                 </div>
               </div>
             </li>
@@ -249,9 +236,9 @@
                 <p class="tl-when">Sep 2025 – May 2027</p>
                 <h4>MBA, Northeastern University</h4>
                 <p class="tl-where">Boston, USA</p>
-                <figure class="tl-left-photo"><img src="photos/northeastern.jpg" width="1200" height="690" loading="lazy" alt="Sam in a suit in front of Northeastern University"><figcaption>Northeastern University, Boston</figcaption></figure>
+                <figure class="tl-left-photo"><img src="photos/northeastern.jpg" width="1200" height="690" loading="lazy" alt="Sam in a suit in front of Northeastern University"><span class="credit">Photo: Sufian Hwedi</span></figure>
                 <div class="tl-stats tl-left-stat"><div><b>3rd</b><span>place, RTX (Raytheon) National Business Case Competition</span></div></div>
-                <figure class="tl-left-photo"><img src="photos/rtx-case-competition.jpg" width="960" height="541" loading="lazy" alt="Team H, 3rd place winners of the Raytheon National Business Case Competition: Ani, Aiden, Sam, David and Mackenzie"><figcaption>3rd place team, RTX (Raytheon) National Business Case Competition</figcaption></figure>
+                <figure class="tl-left-photo"><img src="photos/rtx-case-competition.jpg" width="960" height="541" loading="lazy" alt="Team H, 3rd place winners of the Raytheon National Business Case Competition: Ani, Aiden, Sam, David and Mackenzie"></figure>
               </div>
               <span class="tl-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></span>
               <div class="tl-right">
@@ -259,7 +246,7 @@
                   <div><b>2nd</b><span>place, Microsoft AI Hackathon</span></div>
                 </div>
                 <div class="tl-photos">
-                  <figure class="wide"><img src="photos/ai-builder-blitz.jpg" width="960" height="720" loading="lazy" alt="Sam at the AI Builder Blitz in Northeastern's AI Makerspace"><figcaption>AI Builder Blitz (Microsoft AI Hackathon), 2nd place</figcaption></figure>
+                  <figure class="wide"><img src="photos/ai-builder-blitz.jpg" width="960" height="720" loading="lazy" alt="Sam at the AI Builder Blitz in Northeastern's AI Makerspace"></figure>
                 </div>
               </div>
               <div class="tl-during">
@@ -276,13 +263,16 @@
                       <div><b>€20.6M</b><span>in purchase orders covered</span></div>
                     </div>
                     </div>
-                    <figure class="tl-job-photo"><img src="photos/raytheon-certificate.jpg" width="720" height="860" loading="lazy" alt="Sam holding a Certificate of Appreciation from Raytheon Saudi Arabia"><figcaption>Certificate of Appreciation, July 2026</figcaption></figure>
+                    <figure class="tl-job-photo"><img src="photos/raytheon-certificate.jpg" width="720" height="860" loading="lazy" alt="Sam holding a Certificate of Appreciation from Raytheon Saudi Arabia"><span class="credit">Photo: Alejandro Calalpa</span></figure>
                   </article>
-                  <article class="tl-job">
+                  <article class="tl-job tl-job-photo-side">
+                    <div class="tl-job-body">
                     <p class="tl-when">Oct 2026 – Present · Working student</p>
                     <h5>AI Makerspace, Northeastern + Microsoft</h5>
                     <p class="tl-where">AI Support</p>
                     <p class="tl-roles">Coaching students, faculty and staff on AI tools at the AI Support Hub and in workshops</p>
+                    </div>
+                    <figure class="tl-job-photo"><img src="photos/ai-makerspace.jpg" width="1200" height="900" loading="lazy" alt="Sam working at the AI Support Desk in Northeastern's AI Makerspace"><span class="credit">Photo: Sharvil Deshmukh</span></figure>
                   </article>
                 </div>
               </div>
@@ -292,7 +282,6 @@
               <div class="tl-left">
                 <p class="tl-when">After May 2027</p>
                 <h4>Germany</h4>
-                <p class="tl-where">Hamburg · Frankfurt · Munich</p>
               </div>
               <span class="tl-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
               <div class="tl-right">
@@ -392,6 +381,7 @@
         var oOne = opener.querySelector('.opener-one');
         var oTwo = opener.querySelector('.opener-two');
         var oCue = opener.querySelector('.opener-cue');
+        var oSides = Array.prototype.slice.call(opener.querySelectorAll('.opener-side'));
         var clamp = function (v) { return Math.min(Math.max(v, 0), 1); };
         var seg = function (p, a, b) { return clamp((p - a) / (b - a)); };
         var smooth = function (t) { return t * t * (3 - 2 * t); };
@@ -425,16 +415,13 @@
           oOne.style.opacity = (1 - seg(p, 0.1, 0.26)).toFixed(3);
           oTwo.style.opacity = (seg(p, 0.3, 0.42) * (1 - seg(p, 0.66, 0.78))).toFixed(3);
           oCue.style.opacity = (1 - seg(p, 0.02, 0.1)).toFixed(3);
+          oSides.forEach(function (s) { s.style.opacity = (1 - seg(p, 0.02, 0.1)).toFixed(3); });
           // the header (with the headshot) fades in over the last frame
           var show = seg(p, 0.9, 0.99);
           heroEl.style.opacity = show.toFixed(3);
           heroEl.style.pointerEvents = show > 0.5 ? '' : 'none';
         };
-        // "Scroll" cue: jump to the end of the opener, where the header is fully shown
-        oCue.addEventListener('click', function (e) {
-          e.preventDefault();
-          window.scrollTo({ top: opener.offsetTop - 58 + stageTotal() + 1, behavior: 'smooth' });
-        });
+
         window.addEventListener('scroll', function () { if (!oTick) { oTick = true; requestAnimationFrame(updateOpener); } }, { passive: true });
         window.addEventListener('resize', updateOpener);
         updateOpener();
@@ -486,18 +473,23 @@
         update();
       }
 
-      var copyBtn = document.querySelector('.copy-email');
-      copyBtn.addEventListener('click', function () {
-        var email = copyBtn.getAttribute('data-email');
-        var done = function () {
-          copyBtn.textContent = 'Copied';
-          setTimeout(function () { copyBtn.textContent = 'Copy email address'; }, 2000);
-        };
-        if (navigator.clipboard) {
-          navigator.clipboard.writeText(email).then(done, function () { window.prompt('Copy this email address:', email); });
-        } else {
-          window.prompt('Copy this email address:', email);
-        }
+      // Copy-email buttons (sticky header and contact section)
+      Array.prototype.forEach.call(document.querySelectorAll('.copy-email'), function (btn) {
+        var label = btn.querySelector('.copy-label') || btn;
+        var original = label.textContent;
+        btn.addEventListener('click', function () {
+          var email = btn.getAttribute('data-email');
+          var done = function () {
+            label.textContent = 'Copied!';
+            btn.classList.add('copied');
+            setTimeout(function () { label.textContent = original; btn.classList.remove('copied'); }, 2000);
+          };
+          if (navigator.clipboard) {
+            navigator.clipboard.writeText(email).then(done, function () { window.prompt('Copy this email address:', email); });
+          } else {
+            window.prompt('Copy this email address:', email);
+          }
+        });
       });
     })();
   </script>
