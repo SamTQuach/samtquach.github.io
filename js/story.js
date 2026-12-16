@@ -666,7 +666,7 @@ async function init() {
   const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 0.5), new THREE.MeshBasicMaterial({ map: canvasTex(880, 200, (g, w, h) => {
     g.fillStyle = '#1b1b1b'; g.fillRect(0, 0, w, h); g.strokeStyle = '#c9a13b'; g.lineWidth = 8; g.strokeRect(8, 8, w - 16, h - 16);
     g.fillStyle = '#f2c200'; g.textAlign = 'center';
-    g.font = '600 58px Arial'; g.fillText('UNITED STATES NAVY', w / 2, 92);
+    g.font = '600 58px Arial'; g.fillText('MILITARY SERVICE', w / 2, 92);
     g.font = '600 42px Arial'; g.fillText('2019 – 2024', w / 2, 155);
   }) }));
   plaque.position.set(H.x, 2.42, H.z + 0.09); scene.add(plaque);
@@ -720,7 +720,7 @@ async function init() {
 
   // Certificate on an easel, in DRI International's navy and green
   const CERT = V(-62, 0, -52), CERT_STAND = V(-59.2, 0, -50.5);
-  const certTex = canvasTex(1024, 720, (g, w, h) => {
+  const certTex = canvasTex(2048, 1440, (g, w, h) => { g.scale(2, 2); w /= 2; h /= 2; // drawn at 2x for sharp lettering
     const NAVY = '#00447f', GREEN = '#00a850';
     g.fillStyle = '#fbfbf8'; g.fillRect(0, 0, w, h);
     g.fillStyle = NAVY; g.fillRect(0, 0, w, 26); g.fillRect(0, h - 26, w, 26); g.fillRect(0, 0, 26, h); g.fillRect(w - 26, 0, 26, h);
@@ -739,6 +739,7 @@ async function init() {
     box(4.5, 3.25, 0.14, 0, 2.35, 0, 0x6b4a2b), box(0.12, 1.4, 0.12, -1.6, 0.7, 0.2, 0x6b4a2b), box(0.12, 1.4, 0.12, 1.6, 0.7, 0.2, 0x6b4a2b), box(0.12, 2.6, 0.12, 0, 1.2, -0.7, 0x6b4a2b),
   ]), vcMat);
   certFrame.position.copy(CERT); certFrame.castShadow = true; scene.add(certFrame);
+  certTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
   const certFace = new THREE.Mesh(new THREE.PlaneGeometry(4.25, 2.99), new THREE.MeshBasicMaterial({ map: certTex }));
   certFace.position.set(CERT.x, 2.35, CERT.z + 0.08); scene.add(certFace);
 
@@ -831,7 +832,7 @@ async function init() {
 
   const camE1 = { t: V(H.x, 1.5, H.z + 0.5), dir: V(0.5, 0.32, 0.8).normalize(), dist: 6.5, need: 3.6 };
   const worldCam = (lpos, zoom) => ({ t: lpos.clone().setY(0.6), dir: V(0.1, 0.78, 0.62).normalize(), dist: 22 - 10 * zoom, need: 14 - 7 * zoom });
-  const camE3 = { t: V(CERT.x + 1.3, 1.9, CERT.z + 1.0), dir: V(0.3, 0.3, 0.9).normalize(), dist: 10, need: 7.5 };
+  const camE3 = { t: V(CERT.x + 0.9, 2.0, CERT.z + 0.8), dir: V(0.14, 0.16, 0.98).normalize(), dist: 8, need: 6.4 };
   const camE4 = { t: V(M.x, 2.4, M.z + 2.6), dir: V(0.25, 0.3, 0.92).normalize(), dist: 15, need: 11 };
   const camE5 = { t: V(MBA_STAND.x, 1.3, MBA_STAND.z), dir: V(0.2, 0.16, 0.97).normalize(), dist: 5.0, need: 2.2 };
   function journeyCam(q, lpos, blend) {
@@ -867,7 +868,7 @@ async function init() {
       pack: { anchor: () => leader.position.clone().setY(1.3), range: jr(0.2, 0.29) },
       world: { anchor: () => leader.position.clone().add(V(0, 1.2, 0)), range: jr(0.38, 0.5) },
       germany: { anchor: V(G.x, 0.4, G.z), range: jr(0.51, 0.63), noArrow: true },
-      cert: { anchor: V(CERT.x, 2.6, CERT.z + 0.1), range: jr(0.7, 0.82) },
+      cert: { anchor: V(CERT.x + 2.25, 2.35, CERT.z + 0.1), range: jr(0.7, 0.82) },
       mba: { anchor: V(M.x, 4.6, M.z + 0.95), range: jr(0.875, END) },
     });
   }
